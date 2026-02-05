@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Room Types Page -->
+        <template id="hotel_rooms_page" name="Hotel Rooms">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="s_cover parallax s_parallax_is_fixed pt96 pb96" data-scroll-background-ratio="1" style="background-image: url('/web/image/website/1/cover_image');">
+                        <span class="s_parallax_bg oe_img_bg" style="background-image: url('/web/image/website/1/cover_image'); background-position: 50% 0;"></span>
+                        <div class="o_we_bg_filter bg-black-50"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12 text-center">
+                                    <h1 class="text-white">Our Rooms</h1>
+                                    <p class="lead text-white">Choose the perfect room for your stay</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="pt48 pb48">
+                        <div class="container">
+                            <div class="row">
+                                <t t-foreach="room_types" t-as="room_type">
+                                    <div class="col-lg-6 mb32">
+                                        <div class="card h-100">
+                                            <t t-if="room_type.image">
+                                                <img class="card-img-top" t-att-src="'data:image/png;base64,%s' % room_type.image.decode('utf-8')" t-att-alt="room_type.name"/>
+                                            </t>
+                                            <div class="card-body d-flex flex-column">
+                                                <h3 class="card-title"><t t-esc="room_type.name"/></h3>
+                                                <p class="text-muted">
+                                                    <i class="fa fa-users"></i> Up to <t t-esc="room_type.capacity"/> guests
+                                                </p>
+                                                <p class="card-text"><t t-esc="room_type.description"/></p>
+                                                <div class="mt-auto">
+                                                    <div class="mb-3">
+                                                        <strong>Amenities:</strong><br/>
+                                                        <t t-esc="room_type.amenities"/>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <h4 class="text-primary mb-0">
+                                                            $<t t-esc="'%.2f' % room_type.price_per_night"/> /night
+                                                        </h4>
+                                                        <a t-attf-href="/hotel/booking?room_type_id=#{room_type.id}" class="btn btn-primary">Book Now</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Booking Page -->
+        <template id="hotel_booking_page" name="Hotel Booking">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="pt48 pb48">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8 offset-lg-2">
+                                    <h1 class="text-center mb32">Make a Reservation</h1>
+                                    
+                                    <form action="/hotel/booking/confirm" method="post" class="hotel_booking_form">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="room_id" id="room_id"/>
+                                        <input type="hidden" name="price_per_night" id="price_per_night"/>
+                                        
+                                        <div class="card mb-3">
+                                            <div class="card-header">
+                                                <h4>Guest Information</h4>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <label for="name" class="form-label">Full Name *</label>
+                                                    <input type="text" class="form-control" id="name" name="name" required="required"/>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="email" class="form-label">Email *</label>
+                                                    <input type="email" class="form-control" id="email" name="email" required="required"/>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="phone" class="form-label">Phone *</label>
+                                                    <input type="tel" class="form-control" id="phone" name="phone" required="required"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card mb-3">
+                                            <div class="card-header">
+                                                <h4>Reservation Details</h4>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <label for="room_type_id" class="form-label">Room Type *</label>
+                                                    <select class="form-select" id="room_type_id" name="room_type_id" required="required">
+                                                        <option value="">Select a room type</option>
+                                                        <t t-foreach="room_types" t-as="rt">
+                                                            <option t-att-value="rt.id" t-att-selected="'selected' if rt.id == selected_room_type else None">
+                                                                <t t-esc="rt.name"/> - $<t t-esc="'%.2f' % rt.price_per_night"/>/night
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="check_in" class="form-label">Check In *</label>
+                                                        <input type="date" class="form-control" id="check_in" name="check_in" t-att-value="check_in" required="required"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="check_out" class="form-label">Check Out *</label>
+                                                        <input type="date" class="form-control" id="check_out" name="check_out" t-att-value="check_out" required="required"/>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="adults" class="form-label">Adults *</label>
+                                                        <input type="number" class="form-control" id="adults" name="adults" min="1" value="1" required="required"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="children" class="form-label">Children</label>
+                                                        <input type="number" class="form-control" id="children" name="children" min="0" value="0"/>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="notes" class="form-label">Special Requests</label>
+                                                    <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                                                </div>
+                                                
+                                                <div id="availability_result" class="alert" style="display: none;"></div>
+                                                <div id="booking_summary" style="display: none;">
+                                                    <h5>Booking Summary</h5>
+                                                    <table class="table">
+                                                        <tr>
+                                                            <td>Nights:</td>
+                                                            <td id="summary_nights"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Price per night:</td>
+                                                            <td id="summary_price"></td>
+                                                        </tr>
+                                                        <tr class="table-active">
+                                                            <td><strong>Total:</strong></td>
+                                                            <td><strong id="summary_total"></strong></td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <button type="button" class="btn btn-primary btn-lg" id="check_availability_btn">Check Availability</button>
+                                            <button type="submit" class="btn btn-success btn-lg" id="confirm_booking_btn" style="display: none;">Confirm Booking</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Thank You Page -->
+        <template id="hotel_booking_thanks" name="Booking Confirmation">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure">
+                    <section class="pt48 pb48">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8 offset-lg-2 text-center">
+                                    <div class="alert alert-success">
+                                        <i class="fa fa-check-circle fa-3x mb-3"></i>
+                                        <h1>Thank You!</h1>
+                                        <p class="lead">Your reservation has been received.</p>
+                                        <p>Reservation Number: <strong><t t-esc="reservation.name"/></strong></p>
+                                        <p>We'll send a confirmation email to <strong><t t-esc="reservation.guest_email"/></strong></p>
+                                    </div>
+                                    
+                                    <div class="card mt-4 text-start">
+                                        <div class="card-header">
+                                            <h4>Reservation Details</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <table class="table">
+                                                <tr>
+                                                    <td><strong>Guest:</strong></td>
+                                                    <td><t t-esc="reservation.guest_id.name"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Room:</strong></td>
+                                                    <td><t t-esc="reservation.room_id.name"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Check In:</strong></td>
+                                                    <td><t t-esc="reservation.check_in"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Check Out:</strong></td>
+                                                    <td><t t-esc="reservation.check_out"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Nights:</strong></td>
+                                                    <td><t t-esc="reservation.nights"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Total Amount:</strong></td>
+                                                    <td>$<t t-esc="'%.2f' % reservation.total_amount"/></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <a href="/hotel" class="btn btn-primary">Back to Rooms</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <!-- Error Page -->
+        <template id="hotel_booking_error" name="Booking Error">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <section class="pt48 pb48">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8 offset-lg-2 text-center">
+                                    <div class="alert alert-danger">
+                                        <i class="fa fa-exclamation-triangle fa-3x mb-3"></i>
+                                        <h1>Booking Error</h1>
+                                        <p>There was an error processing your reservation:</p>
+                                        <p><strong><t t-esc="error"/></strong></p>
+                                        <a href="/hotel/booking" class="btn btn-primary mt-3">Try Again</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

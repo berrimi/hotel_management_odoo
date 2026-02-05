@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Main Menu -->
+        <menuitem id="menu_hotel_root" name="Hotel" sequence="10" web_icon="hotel_management,static/description/icon.png"/>
+
+        <!-- Dashboard -->
+        <menuitem id="menu_hotel_dashboard" name="Dashboard" parent="menu_hotel_root" action="action_hotel_dashboard" sequence="1"/>
+
+        <!-- Reservations -->
+        <menuitem id="menu_hotel_reservations" name="Reservations" parent="menu_hotel_root" sequence="10"/>
+        <menuitem id="menu_hotel_reservation_list" name="All Reservations" parent="menu_hotel_reservations" action="action_hotel_reservation" sequence="10"/>
+        
+        <!-- Rooms -->
+        <menuitem id="menu_hotel_rooms" name="Rooms" parent="menu_hotel_root" sequence="20"/>
+        <menuitem id="menu_hotel_room_list" name="Rooms" parent="menu_hotel_rooms" action="action_hotel_room" sequence="10"/>
+        <menuitem id="menu_hotel_room_types" name="Room Types" parent="menu_hotel_rooms" action="action_hotel_room_type" sequence="20"/>
+
+        <!-- Guests -->
+        <menuitem id="menu_hotel_guests" name="Guests" parent="menu_hotel_root" action="action_hotel_guest" sequence="30"/>
+
+        <!-- Services & Logistics -->
+        <menuitem id="menu_hotel_services" name="Services" parent="menu_hotel_root" sequence="40"/>
+        <menuitem id="menu_hotel_service_list" name="Hotel Services" parent="menu_hotel_services" action="action_hotel_service" sequence="10"/>
+        <menuitem id="menu_hotel_meal_list" name="Meals" parent="menu_hotel_services" action="action_hotel_meal" sequence="20"/>
+        <menuitem id="menu_hotel_parking_list" name="Parking" parent="menu_hotel_services" action="action_hotel_parking" sequence="30"/>
+
+        <!-- Configuration -->
+        <menuitem id="menu_hotel_configuration" name="Configuration" parent="menu_hotel_root" sequence="100" groups="hotel_management.group_hotel_manager"/>
+
+    </data>
+</odoo>

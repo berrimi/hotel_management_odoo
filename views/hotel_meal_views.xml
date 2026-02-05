@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Meal Views -->
+        <record id="view_hotel_meal_tree" model="ir.ui.view">
+            <field name="name">hotel.meal.tree</field>
+            <field name="model">hotel.meal</field>
+            <field name="arch" type="xml">
+                <tree string="Meals">
+                    <field name="name"/>
+                    <field name="meal_type"/>
+                    <field name="price" widget="monetary"/>
+                    <field name="is_vegetarian"/>
+                    <field name="is_vegan"/>
+                    <field name="is_gluten_free"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hotel_meal_form" model="ir.ui.view">
+            <field name="name">hotel.meal.form</field>
+            <field name="model">hotel.meal</field>
+            <field name="arch" type="xml">
+                <form string="Meal">
+                    <sheet>
+                        <field name="image" widget="image" class="oe_avatar"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Meal Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="meal_type"/>
+                                <field name="price" widget="monetary"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Dietary Options">
+                                <field name="is_vegetarian"/>
+                                <field name="is_vegan"/>
+                                <field name="is_gluten_free"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description" placeholder="Meal description..."/>
+                            </page>
+                            <page string="Ingredients">
+                                <field name="ingredients" placeholder="List ingredients..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hotel_meal_search" model="ir.ui.view">
+            <field name="name">hotel.meal.search</field>
+            <field name="model">hotel.meal</field>
+            <field name="arch" type="xml">
+                <search string="Meals">
+                    <field name="name"/>
+                    <field name="meal_type"/>
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <separator/>
+                    <filter string="Vegetarian" name="vegetarian" domain="[('is_vegetarian', '=', True)]"/>
+                    <filter string="Vegan" name="vegan" domain="[('is_vegan', '=', True)]"/>
+                    <filter string="Gluten Free" name="gluten_free" domain="[('is_gluten_free', '=', True)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Meal Type" name="group_meal_type" context="{'group_by': 'meal_type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hotel_meal" model="ir.actions.act_window">
+            <field name="name">Meals</field>
+            <field name="res_model">hotel.meal</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+        </record>
+
+    </data>
+</odoo>

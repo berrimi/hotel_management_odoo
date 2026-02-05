@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Website Menu -->
+        <record id="menu_hotel_website" model="website.menu">
+            <field name="name">Rooms</field>
+            <field name="url">/hotel/rooms</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="menu_hotel_booking_website" model="website.menu">
+            <field name="name">Book Now</field>
+            <field name="url">/hotel/booking</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">51</field>
+        </record>
+
+        <!-- Portal Templates -->
+        <template id="portal_my_home_menu_reservation" name="Portal My Home : reservation entries" inherit_id="portal.portal_my_home" priority="30">
+            <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="title">Reservations</t>
+                    <t t-set="url" t-value="'/my/reservations'"/>
+                    <t t-set="placeholder_count" t-value="'reservation_count'"/>
+                </t>
+            </xpath>
+        </template>
+
+        <template id="portal_my_reservations" name="My Reservations">
+            <t t-call="portal.portal_layout">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Reservations</t>
+                </t>
+                
+                <t t-if="not reservations">
+                    <div class="alert alert-info" role="alert">
+                        You don't have any reservations yet.
+                    </div>
+                </t>
+                <t t-if="reservations" t-call="portal.portal_table">
+                    <thead>
+                        <tr class="active">
+                            <th>Reservation #</th>
+                            <th>Room</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="reservations" t-as="reservation">
+                            <tr>
+                                <td><a t-attf-href="/my/reservations/#{reservation.id}"><t t-esc="reservation.name"/></a></td>
+                                <td><t t-esc="reservation.room_id.name"/></td>
+                                <td><span t-field="reservation.check_in"/></td>
+                                <td><span t-field="reservation.check_out"/></td>
+                                <td>
+                                    <span t-attf-class="badge badge-#{reservation.state == 'confirmed' and 'success' or reservation.state == 'checked_in' and 'primary' or reservation.state == 'checked_out' and 'secondary' or 'info'}">
+                                        <t t-esc="reservation.state"/>
+                                    </span>
+                                </td>
+                                <td><span t-field="reservation.total_amount" t-options='{"widget": "monetary", "display_currency": reservation.currency_id}'/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </t>
+            </t>
+        </template>
+
+        <template id="portal_reservation_page" name="Reservation Details">
+            <t t-call="portal.portal_layout">
+                <t t-call="portal.portal_record_layout">
+                    <t t-set="card_header">
+                        <h4 class="mb-0">
+                            <span t-field="reservation.name"/>
+                            <span t-attf-class="badge float-end badge-#{reservation.state == 'confirmed' and 'success' or reservation.state == 'checked_in' and 'primary' or reservation.state == 'checked_out' and 'secondary' or 'info'}">
+                                <t t-esc="reservation.state"/>
+                            </span>
+                        </h4>
+                    </t>
+                    <t t-set="card_body">
+                        <div class="row mb-4">
+                            <div class="col-12 col-md-6">
+                                <strong>Guest:</strong> <span t-field="reservation.guest_id.name"/><br/>
+                                <strong>Email:</strong> <span t-field="reservation.guest_email"/><br/>
+                                <strong>Phone:</strong> <span t-field="reservation.guest_phone"/>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <strong>Room:</strong> <span t-field="reservation.room_id.name"/><br/>
+                                <strong>Room Type:</strong> <span t-field="reservation.room_type_id.name"/><br/>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-12 col-md-6">
+                                <strong>Check In:</strong> <span t-field="reservation.check_in"/><br/>
+                                <strong>Check Out:</strong> <span t-field="reservation.check_out"/><br/>
+                                <strong>Nights:</strong> <span t-field="reservation.nights"/>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <strong>Adults:</strong> <span t-field="reservation.adults"/><br/>
+                                <strong>Children:</strong> <span t-field="reservation.children"/>
+                            </div>
+                        </div>
+
+                        <t t-if="reservation.notes">
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <strong>Special Requests:</strong><br/>
+                                    <span t-field="reservation.notes"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Room Total:</strong></td>
+                                        <td class="text-end">
+                                            <span t-field="reservation.room_total" t-options='{"widget": "monetary", "display_currency": reservation.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <t t-if="reservation.service_total &gt; 0">
+                                        <tr>
+                                            <td><strong>Services:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="reservation.service_total" t-options='{"widget": "monetary", "display_currency": reservation.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="reservation.meal_total &gt; 0">
+                                        <tr>
+                                            <td><strong>Meals:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="reservation.meal_total" t-options='{"widget": "monetary", "display_currency": reservation.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="reservation.parking_total &gt; 0">
+                                        <tr>
+                                            <td><strong>Parking:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="reservation.parking_total" t-options='{"widget": "monetary", "display_currency": reservation.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <tr class="table-active">
+                                        <td><strong>Total:</strong></td>
+                                        <td class="text-end">
+                                            <strong>
+                                                <span t-field="reservation.total_amount" t-options='{"widget": "monetary", "display_currency": reservation.currency_id}'/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

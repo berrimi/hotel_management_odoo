@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Breakfast -->
+        <record id="meal_continental_breakfast" model="hotel.meal">
+            <field name="name">Continental Breakfast</field>
+            <field name="meal_type">breakfast</field>
+            <field name="price">15.00</field>
+            <field name="description">Croissants, bread, butter, jam, coffee/tea, juice</field>
+            <field name="is_vegetarian">True</field>
+        </record>
+
+        <record id="meal_american_breakfast" model="hotel.meal">
+            <field name="name">American Breakfast</field>
+            <field name="meal_type">breakfast</field>
+            <field name="price">20.00</field>
+            <field name="description">Eggs, bacon, sausages, pancakes, coffee/tea, juice</field>
+        </record>
+
+        <!-- Lunch -->
+        <record id="meal_lunch_menu" model="hotel.meal">
+            <field name="name">Daily Lunch Menu</field>
+            <field name="meal_type">lunch</field>
+            <field name="price">25.00</field>
+            <field name="description">Starter, main course, dessert</field>
+        </record>
+
+        <!-- Dinner -->
+        <record id="meal_dinner_menu" model="hotel.meal">
+            <field name="name">Dinner Menu</field>
+            <field name="meal_type">dinner</field>
+            <field name="price">35.00</field>
+            <field name="description">Three-course dinner with choice of dishes</field>
+        </record>
+
+        <!-- Snacks -->
+        <record id="meal_coffee" model="hotel.meal">
+            <field name="name">Coffee/Tea Service</field>
+            <field name="meal_type">snack</field>
+            <field name="price">5.00</field>
+            <field name="description">Coffee or tea with cookies</field>
+            <field name="is_vegetarian">True</field>
+        </record>
+
+    </data>
+</odoo>

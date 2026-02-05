@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Guest Views -->
+        <record id="view_hotel_guest_tree" model="ir.ui.view">
+            <field name="name">hotel.guest.tree</field>
+            <field name="model">hotel.guest</field>
+            <field name="arch" type="xml">
+                <tree string="Guests">
+                    <field name="name"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <field name="country_id"/>
+                    <field name="reservation_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hotel_guest_form" model="ir.ui.view">
+            <field name="name">hotel.guest.form</field>
+            <field name="model">hotel.guest</field>
+            <field name="arch" type="xml">
+                <form string="Guest">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" name="action_view_reservations" type="object" icon="fa-calendar">
+                                <field name="reservation_count" widget="statinfo" string="Reservations"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Guest Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Contact Information">
+                                <field name="email" widget="email"/>
+                                <field name="phone"/>
+                                <field name="mobile"/>
+                            </group>
+                            <group string="Identification">
+                                <field name="id_type"/>
+                                <field name="id_number"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Address">
+                                <field name="address"/>
+                                <field name="city"/>
+                                <field name="country_id"/>
+                            </group>
+                            <group string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_hotel_guest" model="ir.actions.act_window">
+            <field name="name">Guests</field>
+            <field name="res_model">hotel.guest</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

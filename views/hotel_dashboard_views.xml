@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Dashboard Action (redirects to reservations with calendar view) -->
+        <record id="action_hotel_dashboard" model="ir.actions.act_window">
+            <field name="name">Dashboard</field>
+            <field name="res_model">hotel.reservation</field>
+            <field name="view_mode">calendar,tree,form</field>
+            <field name="context">{'search_default_confirmed': 1, 'search_default_checked_in': 1}</field>
+        </record>
+
+    </data>
+</odoo>

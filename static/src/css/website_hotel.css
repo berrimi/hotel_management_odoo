@@ -1,0 +1,45 @@
+/* Hotel Management Website Styles */
+
+.hotel_booking_form .card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hotel_booking_form .card-header {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+#booking_summary {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+#booking_summary table {
+    margin-bottom: 0;
+}
+
+.hotel_rooms_page .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hotel_rooms_page .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.hotel_rooms_page .card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+.badge {
+    padding: 5px 10px;
+    font-size: 0.875rem;
+}
+
+/* Portal Styles */
+.o_portal_reservation .table td {
+    vertical-align: middle;
+}
