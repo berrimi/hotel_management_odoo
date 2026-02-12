@@ -32,7 +32,7 @@ class HotelRoom(models.Model):
     _description = "Hotel Room"
     _order = "floor, number"
 
-    name = fields.Char("Room Name", required=True, compute="_compute_name", store=True)
+    name = fields.Char("Room Name", compute="_compute_name", store=True)
     number = fields.Char("Room Number", required=True)
     floor = fields.Integer("Floor", required=True)
     room_type_id = fields.Many2one("hotel.room.type", string="Room Type", required=True)

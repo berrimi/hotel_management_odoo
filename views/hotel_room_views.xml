@@ -122,11 +122,11 @@
         <form string="Room">
           <header>
             <button name="action_set_available" string="Set Available" type="object"
-              class="oe_highlight" invisible="status == 'available'" />
+              class="oe_highlight" attrs="{'invisible': [('status', '=', 'available')]}" />
             <button name="action_set_cleaning" string="Set Cleaning" type="object"
-              invisible="status == 'cleaning'" />
+              attrs="{'invisible': [('status', '=', 'cleaning')]}" />
             <button name="action_set_maintenance" string="Set Maintenance" type="object"
-              invisible="status == 'maintenance'" />
+              attrs="{'invisible': [('status', '=', 'maintenance')]}" />
             <field name="status" widget="statusbar"
               statusbar_visible="available,occupied,cleaning,maintenance" />
           </header>
